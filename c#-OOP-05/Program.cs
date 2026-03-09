@@ -111,11 +111,16 @@ namespace c__OOP_05
             myCinema.AddTicket(ticket3);
          
 
-            Ticket copy = (Ticket)ticket2.deepcopy();
-             copy.MovieName = "The spiderman 2";
+            ICloneable copy = (Ticket)ticket2.Clone();
+
+            //Ticket copy = (Ticket)ticket2.deepcopy();
+            // copy.MovieName = "The spiderman 2";
 
             myCinema.PrintTickets();
-            Console.WriteLine("Copy Ticket: " + copy.PrintTicket());
+            Console.WriteLine("deep Copy: " + ((Ticket)copy).PrintTicket());
+            Console.WriteLine($" refernce adress : {ticket2.GetHashCode()}");
+            Console.WriteLine($" refernce adress : {copy.GetHashCode()}");
+
             Cinema.ProcessTicket(ticket2);
 
             Console.WriteLine("Total Tickets: " + Ticket.GetTotalTickets());

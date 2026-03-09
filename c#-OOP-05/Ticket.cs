@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace c__OOP_03
 {
-    public class Ticket : IPrintTable, IBookTable
+    public class Ticket : ICloneable, IPrintTable, IBookTable
     {
         private static int _ticketCounter = 0;
         public int Ticketid { get; }
@@ -82,6 +82,13 @@ namespace c__OOP_03
 
         }
 
+        public object Clone()
+        {
+          return new Ticket(this.MovieName, this.Price)
+          {
+              IsBooked = this.IsBooked
+          };    
+        }
     }
 
 
